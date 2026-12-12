@@ -102,7 +102,7 @@ async function add_data() {
       if (res_obj.status == 401) {
         alert("User already exist!");
       } else if (res_obj.status == 200) {
-        window.location = "../user_page.html";
+        window.location = "./user_page.html";
         alert("SignUp was Successful!");
       }
     } else {

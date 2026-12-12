@@ -1,34 +1,46 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   background-color: black;
-  height: 100rem;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
 }
+
 nav {
   position: sticky;
   top: 0;
+  z-index: 100;
   margin-bottom: 10px;
   background-color: rgb(25, 25, 29);
   border-radius: 0px;
   padding: 10px;
   box-shadow: 0.1rem 0.1rem 0.7rem white;
-
   display: flex;
-  flex-flow: row;
+  flex-flow: row wrap;
+  align-items: center;
 }
+
 nav > span {
   margin-left: 2px;
   margin-right: 2px;
   font-size: 20px;
 }
+
 .title {
   color: rgb(255, 255, 255);
   font-size: 2.2rem;
   font-weight: 700;
   text-shadow: 1px 0.8px 5px rgb(255, 252, 252);
 }
+
 .username {
-  width: 50rem;
+  width: auto;
+  flex: 1;
   text-align: right;
-  margin-left: 34rem;
+  margin-left: 1rem;
   margin-right: 0.5rem;
   margin-top: 10px;
   font-size: 1.8rem;
@@ -36,12 +48,14 @@ nav > span {
   color: rgb(206, 153, 9);
   text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.527);
 }
+
 .slash {
   color: rgb(255, 255, 255);
   font-size: 2.5rem;
   font-weight: 700;
   text-shadow: 1px 0.8px 5px rgb(255, 252, 252);
 }
+
 .logout {
   font-size: 1.4rem;
   margin-left: 0.5rem;
@@ -53,6 +67,7 @@ nav > span {
   color: rgba(245, 245, 245, 0.671);
   text-shadow: 2px 0.5px 3px rgba(255, 255, 255, 0.432);
 }
+
 .logout:hover {
   padding: 0.4%;
   border-radius: 5px;
@@ -61,6 +76,7 @@ nav > span {
   font-size: 1.5rem;
   transition: 0.2s;
 }
+
 .arrow {
   color: orange;
 }
@@ -68,44 +84,56 @@ nav > span {
 .N {
   color: rgb(224, 166, 5);
 }
+
 .NW {
   color: white;
 }
+
 .container_img {
   padding: 1rem;
   margin: auto;
   margin-top: 1rem;
   height: 40rem;
-  width: 80rem;
-
+  width: 100%;
+  max-width: 80rem;
   background-image: url(../wallpaperflare.com_wallpaper.jpg);
   background-size: cover;
+  background-position: center;
 }
+
 .f_d {
-  margin-left: 40rem;
+  margin-left: auto;
+  margin-right: 0;
   height: 36rem;
-  width: 37rem;
+  width: 100%;
+  max-width: 37rem;
 }
+
 .your {
   color: white;
 }
+
 .hd-1 {
   font-size: 4rem;
   text-align: right;
 }
+
 .hd-2 {
   font-size: 3.8rem;
   text-align: right;
 }
+
 .hd-3 {
   font-size: 3.5rem;
   text-align: right;
 }
+
 .hd-4 {
   font-size: 3.3rem;
   text-align: right;
   color: white;
 }
+
 .hd-5 {
   font-size: 5rem;
   margin-top: 10%;
@@ -114,28 +142,37 @@ nav > span {
 }
 
 #testimonials {
-  height: 40rem;
+  height: auto;
+  min-height: 40rem;
   padding: 7% 5%;
   text-align: center;
   color: white;
   margin-bottom: 5rem;
 }
+
 .testimonial-image {
   background-color: black;
   width: fit-content;
-
+  max-width: 100%;
   padding: 0%;
   height: 30rem;
 }
+
 .size {
-  width: 50rem;
+  width: 100%;
+  max-width: 50rem;
+  height: auto;
 }
+
 .user_info {
   margin-top: 7rem;
-  width: 75rem;
+  width: 100%;
+  max-width: 75rem;
   margin-left: 1rem;
+  margin-right: 1rem;
   padding: 1%;
 }
+
 .user_info:hover {
   box-shadow: 0.4rem 0.5rem 0.5rem rgba(255, 255, 255, 0.521);
   padding: 0.2%;
@@ -147,54 +184,73 @@ nav > span {
   font-size: 3rem;
   color: gray;
   border-bottom: 1px solid rgba(199, 133, 10, 0.603);
-
   box-shadow: 0rem 0.1rem 0.1rem rgba(199, 133, 10, 0.603);
 }
+
 .heading:hover {
   word-spacing: 3%;
 }
+
 p {
   font-size: 1.5rem;
   color: rgb(116, 110, 110);
   word-spacing: 2%;
 }
+
 .bmi {
   margin-right: 2rem;
 }
+
 .orangered {
   color: orangered;
   font-size: 3rem;
   font-weight: 600;
 }
+
 .bmirange {
   color: orange;
 }
+
 .container-card {
-  margin: 2rem 2rem;
+  margin: 2rem 1rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-around;
+  gap: 1rem;
 }
+
 .type_of_ex {
   padding: 1%;
   margin-left: 1rem;
 }
+
 .type_of_ex:hover {
   transition: 0.3s;
   padding: 2%;
   box-shadow: 0.2rem 0.2rem 0.3rem rgb(80, 75, 75);
 }
-.exercise {
-  height: 30rem;
-  width: 60rem;
 
-  margin: 1rem 3rem;
+.type_of_ex .card {
+  width: 100% !important;
+  max-width: 18rem;
 }
+
+.exercise {
+  height: auto;
+  min-height: 20rem;
+  width: 100%;
+  max-width: 60rem;
+  margin: 1rem;
+}
+
 .exercise:hover {
   transition: 0.2s;
   box-shadow: 0.3rem 0.3rem 0.6rem rgba(100, 97, 97, 0.5);
 }
+
 .ex-heading {
-  width: 30rem;
+  width: 100%;
+  max-width: 30rem;
   margin-left: 1rem;
   margin-bottom: 1rem;
   box-shadow: 0.2rem 0.2rem 0.2rem rgba(199, 133, 10, 0.603);
@@ -208,45 +264,61 @@ p {
   flex-direction: row;
   flex-wrap: wrap;
   border: 1px solid black;
-  width: 80rem;
-  height: 55rem;
+  width: 100%;
+  max-width: 80rem;
+  height: auto;
   margin: auto;
+  gap: 1rem;
+  padding: 1rem;
 }
+
 .card-w {
-  height: 22rem;
-  width: 22rem;
+  height: auto;
+  min-height: 18rem;
+  width: 100%;
+  max-width: 22rem;
   text-align: center;
   color: orangered;
   background-color: rgba(20, 20, 20, 0.829);
+  padding: 0.75rem;
 }
+
 .card-w:hover {
   transition: 0.2s;
   padding: 1%;
   box-shadow: 0rem 0rem 0.5rem rgb(204, 198, 198);
-  height: 23rem;
-  width: 23rem;
 }
+
 .workout-container {
-  width: 60rem;
-  height: 20rem;
+  width: 100%;
+  max-width: 60rem;
+  height: auto;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   justify-content: space-around;
+  gap: 1rem;
 }
+
 .workout-box {
-  height: 18rem;
+  height: auto;
+  min-height: 12rem;
   border-radius: 1rem;
-  width: 18rem;
+  width: 100%;
+  max-width: 18rem;
   margin-top: 1rem;
 }
+
 .workout-box:hover {
   transition: 0.3s;
   box-shadow: 0rem 0rem 0.7rem rgba(180, 25, 136, 0.747);
 }
+
 .workout-anchor {
   text-align: center;
   margin: 1rem 1rem;
 }
+
 .workout-a {
   font-size: 1.5rem;
   padding: 2%;
@@ -254,16 +326,19 @@ p {
   margin-bottom: 2rem;
   color: wheat;
 }
+
 .workout-stretch {
   text-align: center;
   padding: 2%;
   font-weight: 500;
   color: rgba(0, 0, 0, 0.486);
-  font-size: 3rem;
+  font-size: 1.5rem;
 }
+
 .stretching {
   font-size: 1.5rem;
 }
+
 .stretching:hover {
   transition: 0.2s;
   padding: 1%;
@@ -272,11 +347,13 @@ p {
   color: orangered;
   font-size: 1.5rem;
 }
+
 .cal_btn {
   background-color: gray;
   padding: 0.5%;
   border-radius: 15px;
 }
+
 .cal_btn:hover {
   transition: 0.3s;
   padding: 0.7%;
@@ -284,13 +361,21 @@ p {
   box-shadow: 1px 1px 5px orangered;
   background-color: black;
 }
+
+#cal_input {
+  max-width: 100%;
+  width: 10rem;
+}
+
 .card-p {
   font-size: 1.2rem;
 }
+
 .card-a {
   margin: 1rem 1rem;
   color: rgb(28, 101, 160);
 }
+
 .card-a:hover {
   transition: 0.2s;
   padding: 2%;
@@ -299,60 +384,86 @@ p {
   color: orangered;
   font-size: 1.5rem;
 }
+
 .work {
   border-bottom: 1px solid rgba(199, 133, 10, 0.603);
-  width: 15rem;
-  margin-left: 2.5rem;
+  width: 100%;
+  max-width: 15rem;
+  margin-left: auto;
+  margin-right: auto;
   padding: 2%;
   margin-bottom: 2rem;
 }
+
 .card-m {
   padding: 1rem;
-  width: 80rem;
-  margin: 3rem 2rem;
+  width: 100%;
+  max-width: 80rem;
+  margin: 3rem auto;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
 }
+
+.card-m .card {
+  width: 100% !important;
+  max-width: 18rem;
+}
+
 .card {
   background-color: rgb(27, 27, 27);
 }
+
 .card-title {
   color: white;
 }
 
 .type {
   margin-left: 1rem;
+  margin-right: 1rem;
   margin-top: 10rem;
-  width: 70rem;
+  width: 100%;
+  max-width: 70rem;
 }
+
 .diet {
   margin: 3rem 1rem;
-  width: 70rem;
+  width: 100%;
+  max-width: 70rem;
 }
+
 .heading-2 {
   color: orangered;
 }
+
 .heading-3 {
   color: rgb(192, 37, 10);
 }
+
 .subpara {
   color: rgba(255, 255, 255, 0.432);
-  width: 70rem;
+  width: 100%;
+  max-width: 70rem;
 }
+
 .subpara:hover {
   box-shadow: 0.4rem 0.5rem 0.5rem rgba(255, 255, 255, 0.521);
   padding: 0.4%;
   transition: 0.3s;
   transition-duration: 0.3s;
 }
+
 #signup {
   font-size: 2.5rem;
   color: orangered;
 }
+
 #login {
   font-size: 2.5rem;
   color: orangered;
 }
+
 #login:hover {
   padding: 0.5%;
   font-size: 3rem;
@@ -361,6 +472,7 @@ p {
   color: rgb(7, 7, 131);
   transition: 0.4s;
 }
+
 #signup:hover {
   padding: 0.5%;
   font-size: 3rem;
@@ -369,17 +481,173 @@ p {
   color: rgb(7, 7, 131);
   transition: 0.4s;
 }
+
 .nf {
   color: white;
 }
+
 .joinus {
-  width: 60rem;
-  margin-left: 5rem;
+  width: 100%;
+  max-width: 60rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
   text-align: center;
 }
+
 .joinus:hover {
   padding: 2%;
   border-radius: 2rem;
   box-shadow: -0rem -0rem 2rem rgba(255, 255, 255, 0.432);
   transition: 0.4s;
+}
+
+.ready {
+  margin: 8rem 1rem !important;
+}
+
+@media (max-width: 992px) {
+  .container_img {
+    height: 28rem;
+  }
+
+  .f_d {
+    margin-left: 0;
+    height: auto;
+  }
+
+  .hd-1 {
+    font-size: 2.6rem;
+  }
+
+  .hd-2 {
+    font-size: 2.4rem;
+  }
+
+  .hd-3 {
+    font-size: 2.2rem;
+  }
+
+  .hd-4 {
+    font-size: 2rem;
+  }
+
+  .hd-5 {
+    font-size: 3rem;
+  }
+
+  .heading {
+    font-size: 2.2rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+  }
+
+  .orangered {
+    font-size: 2rem;
+  }
+
+  .username {
+    font-size: 1.3rem;
+  }
+
+  .type {
+    margin-top: 4rem;
+  }
+
+  .workout-a {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .username {
+    font-size: 1rem;
+    margin-left: 0.5rem;
+    margin-top: 4px;
+  }
+
+  .slash {
+    font-size: 1.4rem;
+  }
+
+  .logout {
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+
+  .logout:hover {
+    font-size: 1rem;
+  }
+
+  .container_img {
+    height: 18rem;
+    padding: 0.5rem;
+  }
+
+  .hd-1,
+  .hd-2,
+  .hd-3,
+  .hd-4 {
+    font-size: 1.3rem;
+  }
+
+  .hd-5 {
+    font-size: 1.8rem;
+  }
+
+  .user_info {
+    margin-top: 3rem;
+  }
+
+  .heading {
+    font-size: 1.6rem;
+  }
+
+  p,
+  .subpara,
+  .card-p {
+    font-size: 1rem;
+  }
+
+  .orangered {
+    font-size: 1.4rem;
+  }
+
+  .ready {
+    margin: 4rem 1rem !important;
+  }
+
+  .begin {
+    font-size: 1.3rem !important;
+  }
+
+  .ex-heading h1 {
+    font-size: 1.5rem;
+  }
+
+  .card-w {
+    max-width: 100%;
+  }
+
+  .workout-stretch {
+    font-size: 1.1rem;
+  }
+
+  #cal_input {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  .cal_btn {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
 }

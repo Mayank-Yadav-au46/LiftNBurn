@@ -4,8 +4,6 @@ async function getusers() {
   const response = await getuser.json();
 
   const { users } = response;
-  console.log(users);
-  console.log(users);
   if (users.length == 0) {
     userlist.append("No users found");
   } else {
@@ -20,16 +18,16 @@ async function getusers() {
 
 const logout = async () => {
   try {
-    const obj = fetch("user/userpage/logout", {
+    const obj = await fetch("/user/userpage/logout", {
       method: "POST",
       headers: {
         "content-type": "application/json",
       },
       body: JSON.stringify({}),
     });
-    const response = (await obj).json;
+    const response = await obj.json();
     console.log(response);
-    window.location = "../index.html";
+    window.location = "./index.html";
     alert("Logged Out Successfully! Welcome to the home page");
   } catch (error) {
     console.log(error);

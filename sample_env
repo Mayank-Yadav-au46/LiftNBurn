@@ -1,2 +1,3 @@
-Mongo_url=
-secret_key
+PORT=8000
+Mongo_url=mongodb://127.0.0.1:27017/Lift_and_burn
+secret_key=your_jwt_secret_key_here

@@ -1,6 +1,6 @@
 const redirectlogin = () => {
-  window.location = "../login.html";
+  window.location = "./login.html";
 };
 const redirectsignup = () => {
-  window.location = "../SignUp.html";
+  window.location = "./SignUp.html";
 };

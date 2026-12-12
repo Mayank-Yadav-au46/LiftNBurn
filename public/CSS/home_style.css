@@ -1,9 +1,15 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   background-color: black;
-  height: 100rem;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
 }
+
 nav {
-  /* position: sticky; */
   top: 0;
   margin-bottom: 10px;
   background-color: rgb(148, 116, 9);
@@ -11,25 +17,36 @@ nav {
   padding: 10px;
   color: white;
   box-shadow: 0.2rem 0.2rem 0.5rem white;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
 }
+
 .title {
   font-size: 2rem;
   font-weight: 700;
 }
+
 nav > span {
   margin-left: 2px;
   margin-right: 2px;
   font-size: 20px;
 }
+
 .login {
-  margin-left: 62rem;
+  margin-left: auto;
   font-weight: 600;
   font-size: 1.4rem;
+  cursor: pointer;
 }
+
 .signup {
   font-size: 1.4rem;
   font-weight: 600;
+  cursor: pointer;
 }
+
 .login:hover {
   padding: 0.5%;
   border-radius: 0.5rem;
@@ -37,6 +54,7 @@ nav > span {
   font-size: 1.5rem;
   transition: 0.2s;
 }
+
 .signup:hover {
   padding: 0.5%;
   border-radius: 5px;
@@ -44,47 +62,60 @@ nav > span {
   font-size: 1.5rem;
   transition: 0.2s;
 }
+
 .N {
   color: black;
 }
+
 .NW {
   color: white;
 }
+
 .container_img {
-  /* padding: 1rem; */
   margin: auto;
   margin-top: 1rem;
   height: 40rem;
-  width: 80rem;
-
+  width: 100%;
+  max-width: 80rem;
   background-image: url(../wallpaperflare.com_wallpaper.jpg);
   background-size: cover;
+  background-position: center;
 }
+
 .f_d {
-  margin-left: 40rem;
+  margin-left: auto;
+  margin-right: 1rem;
   height: 36rem;
-  width: 37rem;
+  width: 100%;
+  max-width: 37rem;
+  padding: 1rem;
 }
+
 .your {
   color: white;
 }
+
 .hd-1 {
   font-size: 4rem;
   text-align: right;
 }
+
 .hd-2 {
   font-size: 3.8rem;
   text-align: right;
 }
+
 .hd-3 {
   font-size: 3.5rem;
   text-align: right;
 }
+
 .hd-4 {
   font-size: 3.3rem;
   text-align: right;
   color: white;
 }
+
 .hd-5 {
   font-size: 5rem;
   margin-top: 10%;
@@ -93,27 +124,39 @@ nav > span {
 }
 
 #testimonials {
-  height: 40rem;
+  height: auto;
+  min-height: 40rem;
   padding: 7% 5%;
   text-align: center;
   color: white;
   margin-bottom: 5rem;
 }
+
 .testimonial-image {
   background-color: black;
   width: fit-content;
-
+  max-width: 100%;
   padding: 0%;
   height: 30rem;
+  object-fit: cover;
 }
+
 .size {
-  width: 50rem;
+  width: 100%;
+  max-width: 50rem;
+  height: auto;
+  max-height: 30rem;
 }
+
 .about {
   margin-top: 7rem;
-  width: 60rem;
+  width: 100%;
+  max-width: 60rem;
   margin-left: 1rem;
+  margin-right: 1rem;
+  padding-right: 1rem;
 }
+
 .about:hover {
   box-shadow: 0.4rem 0.5rem 0.5rem rgba(255, 255, 255, 0.521);
   padding: 2%;
@@ -126,55 +169,80 @@ nav > span {
   color: gray;
   border-bottom: 1px solid rgba(199, 133, 10, 0.603);
 }
+
 .heading:hover {
   word-spacing: 3%;
 }
+
 p {
   font-size: 1.5rem;
   color: rgb(116, 110, 110);
   word-spacing: 2%;
 }
+
 .card-m {
   padding: 1rem;
-  width: 80rem;
-  margin: 3rem 2rem;
+  width: 100%;
+  max-width: 80rem;
+  margin: 3rem auto;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.card-m .card {
+  width: 100% !important;
+  max-width: 18rem;
 }
 
 .type {
   margin-left: 1rem;
+  margin-right: 1rem;
   margin-top: 10rem;
-  width: 70rem;
+  width: 100%;
+  max-width: 70rem;
 }
+
 .diet {
   margin: 3rem 1rem;
-  width: 70rem;
+  width: 100%;
+  max-width: 70rem;
 }
+
 .heading-2 {
   color: orangered;
 }
+
 .heading-3 {
   color: rgb(192, 37, 10);
 }
+
 .subpara {
   color: rgba(255, 255, 255, 0.432);
-  width: 70rem;
+  width: 100%;
+  max-width: 70rem;
 }
+
 .subpara:hover {
   box-shadow: 0.4rem 0.5rem 0.5rem rgba(255, 255, 255, 0.521);
   padding: 2%;
   transition: 0.3s;
   transition-duration: 0.3s;
 }
+
 #signup {
   font-size: 2.5rem;
   color: orangered;
+  cursor: pointer;
 }
+
 #login {
   font-size: 2.5rem;
   color: orangered;
+  cursor: pointer;
 }
+
 #login:hover {
   padding: 0.5%;
   font-size: 3rem;
@@ -183,6 +251,7 @@ p {
   color: rgb(7, 7, 131);
   transition: 0.4s;
 }
+
 #signup:hover {
   padding: 0.5%;
   font-size: 3rem;
@@ -191,17 +260,142 @@ p {
   color: rgb(7, 7, 131);
   transition: 0.4s;
 }
+
 .nf {
   color: white;
 }
+
 .joinus {
-  width: 60rem;
-  margin-left: 5rem;
+  width: 100%;
+  max-width: 60rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
   text-align: center;
 }
+
 .joinus:hover {
   padding: 2%;
   border-radius: 2rem;
   box-shadow: -0rem -0rem 2rem rgba(255, 255, 255, 0.432);
   transition: 0.4s;
+}
+
+@media (max-width: 992px) {
+  .container_img {
+    height: 28rem;
+  }
+
+  .f_d {
+    margin-left: 0;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .hd-1 {
+    font-size: 2.6rem;
+  }
+
+  .hd-2 {
+    font-size: 2.4rem;
+  }
+
+  .hd-3 {
+    font-size: 2.2rem;
+  }
+
+  .hd-4 {
+    font-size: 2rem;
+  }
+
+  .hd-5 {
+    font-size: 3rem;
+  }
+
+  .testimonial-image,
+  .size {
+    height: auto;
+    max-height: 20rem;
+  }
+
+  #testimonials {
+    min-height: auto;
+    padding: 2rem 1rem;
+  }
+
+  .heading {
+    font-size: 2.2rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+  }
+
+  .type {
+    margin-top: 4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .login,
+  .signup {
+    font-size: 1rem;
+  }
+
+  .login:hover,
+  .signup:hover {
+    font-size: 1.05rem;
+  }
+
+  .container_img {
+    height: 20rem;
+  }
+
+  .hd-1,
+  .hd-2,
+  .hd-3,
+  .hd-4 {
+    font-size: 1.4rem;
+  }
+
+  .hd-5 {
+    font-size: 2rem;
+    margin-top: 5%;
+  }
+
+  .about {
+    margin-top: 3rem;
+  }
+
+  .heading {
+    font-size: 1.6rem;
+  }
+
+  p,
+  .subpara {
+    font-size: 1rem;
+  }
+
+  #signup,
+  #login {
+    font-size: 1.4rem;
+  }
+
+  #signup:hover,
+  #login:hover {
+    font-size: 1.5rem;
+  }
+
+  .card-m {
+    margin: 1.5rem 0.5rem;
+  }
+
+  .testimonial-text,
+  .carousel-item h2 {
+    font-size: 1.1rem;
+  }
 }
