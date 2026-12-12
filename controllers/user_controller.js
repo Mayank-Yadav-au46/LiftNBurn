@@ -4,7 +4,6 @@ const bcrypt = require("bcrypt");
 const user_model = require("../models/user_model");
 
 const secret_key = process.env.secret_key;
-// const secret_key = "123@321";
 
 //-----------------------------signup function--------------------------------------
 
@@ -12,75 +11,67 @@ const SignUp = async (req, res) => {
   const user_data = req.body;
   const email = user_data.email;
   const payload = { email: user_data.email, isAdmin: user_data.isAdmin };
-  console.log(email);
 
   const signup_user = await user_model.findOne({ email });
 
   if (signup_user) {
-    res.status(401).send({
+    return res.status(401).send({
       status: "Failure",
       msg: "User already exist!",
     });
-  } else {
-    console.log("payload before signup: ", payload);
-    // console.log("secret key from env:", process.env.secret_key);
-    const token = jwt.sign(payload, process.env.secret_key, {
-      algorithm: "HS384",
-      expiresIn: "1d",
-    });
-    console.log("token after signup: ", token);
-    res.cookie("jwt", token);
+  }
 
-    user_data.password = await bcrypt.hash(user_data.password, 5);
-    try {
-      const new_user = await userModel.create(user_data);
-      res.status(200).send({
-        status: "success",
-        user: new_user,
-      });
-      console.log(new_user);
-    } catch (error) {
-      res.send("Error creating user");
-    }
+  const token = jwt.sign(payload, secret_key, {
+    algorithm: "HS384",
+    expiresIn: "1d",
+  });
+  res.cookie("jwt", token);
+
+  user_data.password = await bcrypt.hash(user_data.password, 5);
+  try {
+    const new_user = await userModel.create(user_data);
+    return res.status(200).send({
+      status: "success",
+      user: new_user,
+    });
+  } catch (error) {
+    return res.status(500).send("Error creating user");
   }
 };
 
 //------------------------------------login function ----------------------------------------
 
 const login = async (req, res) => {
-  console.log(process.env.secret_key);
-  const obj = req.body;
   const { email, password } = req.body;
-  // console.log("obj from login request:", obj);
   try {
     const login_user = await userModel.findOne({ email });
     if (!login_user) {
-      res.status(404).send({ status: "error", msg: "Didn't find the user" });
+      return res
+        .status(404)
+        .send({ status: "error", msg: "Didn't find the user" });
     }
 
     const pass_match = await bcrypt.compare(password, login_user.password);
     if (!pass_match) {
-      res.status(400).send({ status: "Error", msg: "Password incorrect" });
+      return res
+        .status(400)
+        .send({ status: "Error", msg: "Password incorrect" });
     }
-    if (pass_match) {
-      //Generating token
 
-      const payload = { email, isAdmin: login_user.isAdmin };
-      const token = jwt.sign(payload, secret_key, {
-        algorithm: "HS384",
-        expiresIn: "1d",
-      });
-      // console.log("token after sign in: ", token);
-      res.cookie("jwt", token);
-      res.status(200).send({
-        status: "success",
-        msg: "user found",
-        isAdmin: login_user.isAdmin,
-      });
-    }
+    const payload = { email, isAdmin: login_user.isAdmin };
+    const token = jwt.sign(payload, secret_key, {
+      algorithm: "HS384",
+      expiresIn: "1d",
+    });
+    res.cookie("jwt", token);
+    return res.status(200).send({
+      status: "success",
+      msg: "user found",
+      isAdmin: login_user.isAdmin,
+    });
   } catch (error) {
     console.log(error);
-    res.send(error);
+    return res.status(500).send({ status: "error", msg: "Login failed" });
   }
 };
 
@@ -95,14 +86,12 @@ const logout = async (req, res) => {
 
 const object = async (req, res) => {
   try {
-    // console.log("After login", req.user_payload);
     let { email } = req.user_payload;
-    console.log(email);
-    const user = await userModel.findOne({ email });
+    const user = await userModel.findOne({ email }).select("-password");
 
     res.send(user);
   } catch (error) {
-    res.send(error);
+    res.status(500).send({ status: "error", msg: "Failed to load user" });
   }
 };
 
@@ -145,10 +134,10 @@ const rate = async (req, res) => {
 // -------------------------------admin function---------------
 const userdata = async (req, res) => {
   try {
-    const users = await userModel.find();
+    const users = await userModel.find().select("-password");
     res.send({ status: "success", users });
   } catch (error) {
-    res.send(error);
+    res.status(500).send({ status: "error", msg: "Failed to load users" });
   }
 };
 

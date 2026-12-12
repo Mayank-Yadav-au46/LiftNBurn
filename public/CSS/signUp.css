@@ -1,35 +1,51 @@
+* {
+  box-sizing: border-box;
+}
+
 html {
   background-color: black;
   color: white;
 }
+
 h1 {
   background-color: rgba(48, 206, 8, 0.788);
   width: 10rem;
+  max-width: 100%;
   margin: auto;
   margin-bottom: 2rem;
   border-radius: 20px;
   padding: 2%;
 }
+
 body {
   font-family: cursive;
+  margin: 0;
+  padding: 1rem;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
+
 fieldset {
   margin: auto;
   border-radius: 20px;
   background-color: rgba(28, 28, 29, 0.466);
   border: 1px solid white;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   padding: 30px;
   box-shadow: 1px 10px 20px orangered;
 }
+
 form {
   margin: auto;
   border-radius: 20px;
   background-color: rgba(28, 28, 29, 0.466);
   border: 1px solid white;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   padding: 30px;
 }
+
 .btn1 {
   background-color: rgba(48, 206, 8, 0.788);
   border-width: 0px;
@@ -38,22 +54,35 @@ form {
   width: 30px;
   color: white;
 }
-.inp {
-  width: 300px;
+
+.inp,
+.age,
+.height,
+.weight,
+.TW,
+.WTL,
+#occupation {
+  width: 100%;
+  max-width: 300px;
   height: 20px;
   border-radius: 3px;
   border: 0px;
   background-color: rgba(218, 200, 200, 0.521);
 }
+
 textarea {
   border-radius: 3px;
   border: 0px;
   background-color: rgb(214, 203, 203);
+  width: 100%;
+  max-width: 300px;
 }
+
 span {
   font-size: 20px;
   font-weight: 450;
 }
+
 span:hover {
   transition-duration: 0.2s;
   font-size: 23px;
@@ -61,23 +90,56 @@ span:hover {
   border-radius: 9px;
   background-color: greenyellow;
 }
+
 label {
   font-size: 15px;
 }
+
 .submit {
   height: 50px;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   border-radius: 10px;
   border: 0px;
   background-color: rgba(48, 206, 8, 0.788);
 }
+
 .submit:hover {
   transition-duration: 0.2s;
   background-color: green;
   color: white;
   font-size: 25px;
 }
+
 .job {
   font-size: 18px;
   font-weight: 30px;
+}
+
+@media (max-width: 576px) {
+  fieldset {
+    padding: 20px;
+  }
+
+  h1 {
+    width: 8rem;
+    font-size: 1.4rem;
+  }
+
+  span {
+    font-size: 16px;
+  }
+
+  span:hover {
+    font-size: 17px;
+    padding: 6px;
+  }
+
+  .submit:hover {
+    font-size: 18px;
+  }
+
+  label {
+    font-size: 14px;
+  }
 }

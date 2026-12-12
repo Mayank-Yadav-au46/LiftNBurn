@@ -23,12 +23,16 @@ const isAdmin = (req, res, next) => {
   const user_payload = req.user_payload;
   try {
     if (user_payload.isAdmin == true) {
-      console.log("isAdmin:", user_payload.isAdmin);
-      next();
+      return next();
     }
+    return res
+      .status(403)
+      .send({ status: "failure", msg: "Admin access required" });
   } catch (error) {
     console.log(error);
-    res.send({ status: "failure", msg: "error in admin auth" });
+    return res
+      .status(500)
+      .send({ status: "failure", msg: "error in admin auth" });
   }
 };
 module.exports = { verify_token, isAdmin };

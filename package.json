@@ -6,10 +6,12 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "start:local": "node scripts/start-local.js",
+    "dev": "nodemon app.js",
+    "build": "node -e \"require('fs').accessSync('app.js'); require('fs').accessSync('.env'); console.log('Build check passed')\""
   },
   "engines": {
-    "node": "16.16.0"
+    "node": ">=16.16.0"
   },
   "author": "Mayank Yadav",
   "license": "ISC",
@@ -21,5 +23,8 @@
     "jsonwebtoken": "^9.0.0",
     "mongoose": "^6.8.2",
     "nodemon": "^2.0.20"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0"
   }
 }
